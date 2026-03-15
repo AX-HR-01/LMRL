@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="page-header">
+    <div>
+        <h1>{{ patient['name'] }}</h1>
+        <p>🪪 <strong>UID: {{ patient['patient_uid'] }}</strong></p>
+        <p>🩸 {{ patient['blood_group'] or 'N/A' }} &nbsp;|&nbsp; 📅 {{ patient['dob'] }} &nbsp;|&nbsp; ⚠️ {{ patient['allergies'] or 'No known allergies' }}</p>
+    </div>
+    <a href="/" class="btn btn-outline">← Back</a>
+</div>
+
+<!-- Medical Records -->
+<div class="section">
+    <div class="section-header">
+        <h2>📁 Medical Records</h2>
+        <a href="/record/add/{{ patient['id'] }}" class="btn">+ Add Record</a>
+    </div>
+    {% if records %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Title</th><th>Type</th><th>Date</th><th>Notes</th><th>File</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for r in records %}
+                <tr>
+                    <td>{{ r['title'] }}</td>
+                    <td>{{ r['record_type'] }}</td>
+                    <td>{{ r['date'] }}</td>
+                    <td>{{ r['notes'] or '-' }}</td>
+                    <td>
+                        {% if r['file_path'] %}
+                            <a href="/uploads/{{ r['file_path'] }}" target="_blank">View</a>
+                        {% else %}
+                            -
+                        {% endif %}
+                    </td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p class="muted">No records yet.</p>
+    {% endif %}
+</div>
+
+<!-- Prescriptions -->
+<div class="section">
+    <div class="section-header">
+        <h2>💊 Prescriptions</h2>
+        <a href="/prescription/add/{{ patient['id'] }}" class="btn">+ Add Prescription</a>
+    </div>
+    {% if prescriptions %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Medication</th><th>Dosage</th><th>Frequency</th><th>Doctor</th><th>Start</th><th>End</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for p in prescriptions %}
+                <tr>
+                    <td>{{ p['medication'] }}</td>
+                    <td>{{ p['dosage'] }}</td>
+                    <td>{{ p['frequency'] }}</td>
+                    <td>{{ p['prescribed_by'] or '-' }}</td>
+                    <td>{{ p['start_date'] }}</td>
+                    <td>{{ p['end_date'] or 'Ongoing' }}</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p class="muted">No prescriptions yet.</p>
+    {% endif %}
+</div>
+
+<!-- Illness Timeline -->
+<div class="section">
+    <div class="section-header">
+        <h2>🕐 Illness Timeline</h2>
+        <a href="/timeline/add/{{ patient['id'] }}" class="btn">+ Add Event</a>
+    </div>
+    {% if timeline %}
+        <div class="timeline">
+        {% for t in timeline %}
+            <div class="timeline-item severity-{{ t['severity'] or 'low' }}">
+                <div class="timeline-date">{{ t['event_date'] }}</div>
+                <div class="timeline-content">
+                    <strong>{{ t['event'] }}</strong>
+                    <p>{{ t['description'] or '' }}</p>
+                    <span class="badge">{{ t['severity'] or 'low' }}</span>
+                </div>
+            </div>
+        {% endfor %}
+        </div>
+    {% else %}
+        <p class="muted">No timeline events yet.</p>
+    {% endif %}
+</div>
+
+{% endblock %}

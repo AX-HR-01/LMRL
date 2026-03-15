@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="form-container">
+    <h2>Add Timeline Event</h2>
+    <form method="POST">
+        <div class="form-group">
+            <label>Event</label>
+            <input type="text" name="event" required placeholder="e.g. Diagnosed with Diabetes">
+        </div>
+        <div class="form-group">
+            <label>Date</label>
+            <input type="date" name="event_date" required>
+        </div>
+        <div class="form-group">
+            <label>Description</label>
+            <textarea name="description" placeholder="Additional details..."></textarea>
+        </div>
+        <div class="form-group">
+            <label>Severity</label>
+            <select name="severity">
+                <option value="low">Low</option>
+                <option value="medium">Medium</option>
+                <option value="high">High</option>
+            </select>
+        </div>
+        <button type="submit" class="btn">Add Event</button>
+        <a href="/patient/{{ patient_id }}" class="btn btn-outline">Cancel</a>
+    </form>
+</div>
+
+{% endblock %}

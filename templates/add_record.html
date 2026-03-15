@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="form-container">
+    <h2>Upload Medical Record</h2>
+    <form method="POST" enctype="multipart/form-data">
+        <div class="form-group">
+            <label>Title</label>
+            <input type="text" name="title" required placeholder="e.g. Blood Test Report">
+        </div>
+        <div class="form-group">
+            <label>Record Type</label>
+            <select name="record_type">
+                <option>Lab Report</option>
+                <option>X-Ray</option>
+                <option>MRI</option>
+                <option>Prescription</option>
+                <option>Discharge Summary</option>
+                <option>Other</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Date</label>
+            <input type="date" name="date" required>
+        </div>
+        <div class="form-group">
+            <label>Notes</label>
+            <textarea name="notes" placeholder="Any observations..."></textarea>
+        </div>
+        <div class="form-group">
+            <label>Upload File (PDF/Image)</label>
+            <input type="file" name="file" accept=".pdf,.png,.jpg,.jpeg">
+        </div>
+        <button type="submit" class="btn">Upload Record</button>
+        <a href="/patient/{{ patient_id }}" class="btn btn-outline">Cancel</a>
+    </form>
+</div>
+
+{% endblock %}

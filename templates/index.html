@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="page-header">
+    <h1>Patient Records</h1>
+    <a href="/patient/add" class="btn">+ Add Patient</a>
+</div>
+
+{% if patients %}
+    <div class="card-grid">
+        {% for patient in patients %}
+        <div class="card">
+            <div class="uid-badge">🪪 {{ patient['patient_uid'] }}</div>
+            <h3>{{ patient['name'] }}</h3>
+            <p>📅 DOB: {{ patient['dob'] }}</p>
+            <p>🩸 Blood Group: {{ patient['blood_group'] or 'N/A' }}</p>
+            <p>⚠️ Allergies: {{ patient['allergies'] or 'None' }}</p>
+            <a href="/patient/{{ patient['id'] }}" class="btn btn-outline">View Records →</a>
+        </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="empty-state">
+        <p>No patients yet. <a href="/patient/add">Add your first patient →</a></p>
+    </div>
+{% endif %}
+
+{% endblock %}

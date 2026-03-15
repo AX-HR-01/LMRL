@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="form-container">
+    <h2>Add Prescription</h2>
+    <form method="POST">
+        <div class="form-group">
+            <label>Medication Name</label>
+            <input type="text" name="medication" required placeholder="e.g. Amoxicillin">
+        </div>
+        <div class="form-group">
+            <label>Dosage</label>
+            <input type="text" name="dosage" placeholder="e.g. 500mg">
+        </div>
+        <div class="form-group">
+            <label>Frequency</label>
+            <input type="text" name="frequency" placeholder="e.g. Twice daily">
+        </div>
+        <div class="form-group">
+            <label>Prescribed By</label>
+            <input type="text" name="prescribed_by" placeholder="Doctor's name">
+        </div>
+        <div class="form-group">
+            <label>Start Date</label>
+            <input type="date" name="start_date" required>
+        </div>
+        <div class="form-group">
+            <label>End Date (leave blank if ongoing)</label>
+            <input type="date" name="end_date">
+        </div>
+        <button type="submit" class="btn">Save Prescription</button>
+        <a href="/patient/{{ patient_id }}" class="btn btn-outline">Cancel</a>
+    </form>
+</div>
+
+{% endblock %}
